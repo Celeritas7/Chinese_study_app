@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉语 Hànyǔ</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;600;700;900&family=Space+Mono:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b1e;--card:#12122b;--card2:#181838;--border:#1f1f45;
+  --t1:#ff4757;--t2:#ffa502;--t3:#2ed573;--t4:#3742fa;--tn:#a4b0be;
+  --g1:linear-gradient(135deg,#ff4757,#ff6b81);
+  --g2:linear-gradient(135deg,#ffa502,#ffd43b);
+  --g3:linear-gradient(135deg,#2ed573,#7bed9f);
+  --g4:linear-gradient(135deg,#3742fa,#70a1ff);
+  --gRainbow:linear-gradient(90deg,#ff4757,#ffa502,#2ed573,#3742fa,#a55eea);
+  --gCard:linear-gradient(145deg,#12122b 0%,#1a1a40 100%);
+  --gPage:radial-gradient(ellipse at 20% 0%,#1a1145 0%,#0b0b1e 60%);
+  --white:#f1f2f6;--muted:#747d8c;--dim:#57606f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+.cn{font-family:'Noto Sans SC',sans-serif}.mono{font-family:'Space Mono',monospace}.deva{font-family:'Noto Sans Devanagari',sans-serif}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px var(--c))}50%{filter:drop-shadow(0 0 20px var(--c))}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes starSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(10deg) scale(1.2)}100%{transform:rotate(0) scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.fadeUp{animation:fadeUp .4s ease-out both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}
+
+/* Buttons */
+.btn{border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .25s;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:scale(.96)}
+.btn-solid{padding:10px 22px;border-radius:12px;color:#fff;font-weight:600;font-size:14px;box-shadow:0 4px 15px color-mix(in srgb,var(--c) 35%,transparent)}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 6px 25px color-mix(in srgb,var(--c) 45%,transparent)}
+.btn-ghost{padding:10px 22px;border-radius:12px;background:var(--card);color:var(--muted);font-size:14px}
+.btn-ghost:hover{color:var(--white);background:var(--card2)}
+.btn-pill{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600}
+
+/* Cards */
+.card{background:var(--gCard);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;transition:all .3s}
+.card:hover{border-color:color-mix(in srgb,var(--accent,var(--t1)) 40%,transparent);box-shadow:0 4px 20px color-mix(in srgb,var(--accent,var(--t1)) 10%,transparent)}
+
+/* Progress bar rainbow */
+.bar-rainbow{height:5px;border-radius:3px;background:var(--gRainbow);transition:width .4s ease}
+
+/* Tone star */
+.tone-star{display:inline-block;animation:starSpin 2s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffa50266);font-size:16px}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+/* Page container */
+.page{display:none;min-height:100vh;background:var(--gPage)}
+.page.active{display:flex;flex-direction:column}
+
+/* Rating colors */
+.r0{--rc:#747d8c}.r1{--rc:#2ed573}.r2{--rc:#a55eea}.r3{--rc:#ffa502}.r4{--rc:#ff6b81}.r5{--rc:#ff4757}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HOME ═══════ -->
+<div id="pg-home" class="page active">
+  <div style="padding:28px 22px 14px;position:relative;overflow:hidden">
+    <div class="cn" style="position:absolute;top:-50px;right:-20px;font-size:160px;font-weight:900;opacity:.04;background:var(--gRainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent">中文</div>
+    <div class="mono fadeUp" style="font-size:11px;letter-spacing:5px;color:var(--dim);text-transform:uppercase;margin-bottom:6px">Chinese Learning</div>
+    <div class="fadeUp d1" style="font-size:36px;font-weight:900;letter-spacing:2px">
+      <span class="cn" style="color:var(--t1);text-shadow:0 0 30px #ff475744">汉</span><span class="cn" style="color:var(--t2);text-shadow:0 0 30px #ffa50244">语</span>
+      <span style="font-size:22px;margin-left:10px;font-weight:600;color:var(--white)">Hànyǔ</span>
+    </div>
+    <div class="mono fadeUp d2" style="font-size:12px;color:var(--dim);margin-top:6px;display:flex;gap:10px;align-items:center">
+      <span>35 words</span><span style="color:var(--t2)">⭐ 9 tone rules</span>
+    </div>
+  </div>
+
+  <!-- Mode Tabs -->
+  <div class="fadeUp d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 20px 16px" id="mode-tabs">
+    <button class="btn card" onclick="goSourceSelect('study')" style="--accent:var(--t1);padding:16px 4px;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ff475722,#ff475708);display:flex;align-items:center;justify-content:center;color:var(--t1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:var(--t1)">Study</span>
+    </button>
+    <button class="btn card" onclick="goSourceSelect('quiz')" style="--accent:var(--t3);padding:16px 4px;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2ed57322,#2ed57308);display:flex;align-items:center;justify-content:center;color:var(--t3)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:var(--t3)">Quiz</span>
+    </button>
+    <button class="btn card" onclick="goSourceSelect('flash')" style="--accent:var(--t2);padding:16px 4px;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffa50222,#ffa50208);display:flex;align-items:center;justify-content:center;color:var(--t2)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:var(--t2)">Flash</span>
+    </button>
+    <button class="btn card" onclick="goPage('pg-progress')" style="--accent:var(--t4);padding:16px 4px;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3742fa22,#3742fa08);display:flex;align-items:center;justify-content:center;color:var(--t4)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:var(--t4)">Progress</span>
+    </button>
+  </div>
+
+  <!-- Accordions -->
+  <div style="padding:0 20px 14px;display:flex;flex-direction:column;gap:10px" id="home-accordions"></div>
+
+  <!-- Tone Rules -->
+  <div class="fadeUp d5" style="padding:4px 20px 10px">
+    <div class="card" style="border-style:dashed;padding:16px 18px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;--accent:var(--t4)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#3742fa44,transparent);background-size:200% 100%;animation:shimmer 3s linear infinite"></div>
+      <div style="position:absolute;top:8px;right:12px;font-size:9px;letter-spacing:1px;color:var(--t4);background:#3742fa15;padding:3px 8px;border-radius:4px;text-transform:uppercase" class="mono">Coming Soon</div>
+      <div class="cn" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;background:linear-gradient(135deg,#3742fa22,#3742fa08);color:var(--t4)">声</div>
+      <div><div style="font-size:15px;font-weight:700">Tone Rules Engine</div><div style="font-size:11px;color:var(--dim);margin-top:2px">Live sandhi calculator · 5 rules · ⭐ starred</div></div>
+    </div>
+  </div>
+
+  <!-- Rating Legend -->
+  <div class="fadeUp d5" style="padding:6px 20px" id="rating-legend"></div>
+
+  <!-- Tone dots -->
+  <div class="fadeUp d6" style="padding:10px 24px 32px;display:flex;gap:16px;justify-content:center">
+    <span class="mono" style="font-size:11px;color:var(--t1);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--t1);box-shadow:0 0 8px #ff475744"></span>1st</span>
+    <span class="mono" style="font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--t2);box-shadow:0 0 8px #ffa50244"></span>2nd</span>
+    <span class="mono" style="font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--t3);box-shadow:0 0 8px #2ed57344"></span>3rd</span>
+    <span class="mono" style="font-size:11px;color:var(--t4);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--t4);box-shadow:0 0 8px #3742fa44"></span>4th</span>
+    <span class="mono" style="font-size:11px;color:var(--tn);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--tn)"></span>·</span>
+  </div>
+</div>
+
+<!-- ═══════ SOURCE SELECT ═══════ -->
+<div id="pg-source" class="page">
+  <div id="source-header" style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--card)"></div>
+  <div id="source-body" style="padding:14px 20px;display:flex;flex-direction:column;gap:10px"></div>
+</div>
+
+<!-- ═══════ TYPE SELECT ═══════ -->
+<div id="pg-type" class="page">
+  <div id="type-header" style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--card)"></div>
+  <div id="type-body" style="padding:20px;display:flex;flex-direction:column;gap:10px"></div>
+</div>
+
+<!-- ═══════ RATING FILTER ═══════ -->
+<div id="modal-rf" style="display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)">
+  <div class="card" style="padding:24px 20px;max-width:380px;width:100%;text-align:center" id="rf-body"></div>
+</div>
+
+<!-- ═══════ NUM PICK ═══════ -->
+<div id="modal-num" style="display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)">
+  <div class="card" style="padding:24px 20px;max-width:340px;width:100%" id="num-body"></div>
+</div>
+
+<!-- ═══════ STUDY ═══════ -->
+<div id="pg-study" class="page">
+  <div id="study-header" style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--card)"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px" id="study-body"></div>
+</div>
+
+<!-- ═══════ QUIZ ═══════ -->
+<div id="pg-quiz" class="page">
+  <div id="quiz-header" style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--card)"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:20px" id="quiz-body"></div>
+</div>
+
+<!-- ═══════ FLASHCARD ═══════ -->
+<div id="pg-flash" class="page">
+  <div id="flash-header" style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--card)"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px" id="flash-body"></div>
+</div>
+
+<!-- ═══════ PROGRESS ═══════ -->
+<div id="pg-progress" class="page">
+  <div style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--card)">
+    <button class="btn" onclick="goPage('pg-home')" style="color:var(--muted);padding:4px">◀</button>
+    <span style="margin-left:10px;font-size:16px;font-weight:700">Progress</span>
+  </div>
+  <div id="progress-body" style="padding:20px 20px 32px"></div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const RATS={0:{l:"Not Marked",c:"#747d8c",bg:"#747d8c22",i:"○"},1:{l:"Monthly Review",c:"#2ed573",bg:"#2ed57322",i:"✓"},2:{l:"Can't Converse",c:"#a55eea",bg:"#a55eea22",i:"💬"},3:{l:"Can't Write",c:"#ffa502",bg:"#ffa50222",i:"✍"},4:{l:"Can't Use",c:"#ff6b81",bg:"#ff6b8122",i:"🤔"},5:{l:"Don't Know",c:"#ff4757",bg:"#ff475722",i:"❌"}};
+
+const DATA={
+  HSK_1:{label:"HSK 1",cat:"Chinese Class",icon:"H",words:[
+    {h:"爱",p:"ài",m:"आय`",e:"Love",hi:"",s:"我爱你。",se:"I love you."},
+    {h:"爸爸",p:"bàba",m:"बा`बा`",e:"Father",hi:"",s:"爸爸很高。",se:"Father is tall."},
+    {h:"北京",p:"běijīng",m:"बैजिंग-",e:"Beijing",hi:"Rule 2: 3rd+1st → no change",s:"我住在北京。",se:"I live in Beijing."},
+    {h:"大",p:"dà",m:"दा`",e:"Big",hi:"",s:"这个房间很大。",se:"This room is big."},
+    {h:"电脑",p:"diànnǎo",m:"द्येन`नावˇ",e:"Computer",hi:"",s:"我用电脑工作。",se:"I use a computer."},
+    {h:"对不起",p:"duìbuqǐ",m:"द्वै`बु`च्षिˇ",e:"Sorry",hi:"",s:"对不起，我迟到了。",se:"Sorry, I'm late."},
+    {h:"高兴",p:"gāoxìng",m:"गाव-शिंग`",e:"Happy",hi:"",s:"我很高兴见到你。",se:"Happy to meet you."},
+    {h:"好",p:"hǎo",m:"हावˇ",e:"Good",hi:"",s:"天气很好。",se:"Weather is good."},
+    {h:"火车站",p:"huǒchēzhàn",m:"ह्वोˇच्ष-झान`",e:"Train station",hi:"Rule 2: 3rd+1st",s:"火车站很远。",se:"Station is far."},
+    {h:"老师",p:"lǎoshī",m:"लावˇषि-",e:"Teacher",hi:"Rule 2: 3rd+1st",s:"老师在教室。",se:"Teacher is in class."},
+    {h:"你好",p:"nǐhǎo",m:"निˇहावˇ",e:"Hello",hi:"Rule 1: 3rd+3rd → 2nd+3rd (níhǎo)",s:"你好，我是小明。",se:"Hello, I'm Xiaoming."},
+    {h:"朋友",p:"péngyou",m:"पंग´योउ",e:"Friend",hi:"",s:"他是我的好朋友。",se:"He's my good friend."},
+    {h:"苹果",p:"píngguǒ",m:"फ्फिंग´ग्वोˇ",e:"Apple",hi:"",s:"我喜欢吃苹果。",se:"I like apples."},
+    {h:"去",p:"qù",m:"च्षु`",e:"To go",hi:"",s:"我们去吃饭吧。",se:"Let's go eat."},
+    {h:"人",p:"rén",m:"रन´",e:"Person",hi:"",s:"那个人是谁？",se:"Who is that person?"},
+  ]},
+  First_100:{label:"First 100 Chars",cat:"Self Study",icon:"百",words:[
+    {h:"一个",p:"yí gè",m:"यि-ग`",e:"A(n); one",hi:"Rule 5: 一 before 4th → yí",s:"给我一个苹果。",se:"Give me an apple."},
+    {h:"你好",p:"nǐ hǎo",m:"निˇहावˇ",e:"Hello",hi:"Rule 1: 3rd+3rd → 2nd+3rd",s:"你好，请问......",se:"Hello, may I ask..."},
+    {h:"好看",p:"hǎo kàn",m:"हावˇखान`",e:"Good-looking",hi:"Rule 2: 3rd+4th",s:"这部电影很好看。",se:"This movie is great."},
+    {h:"老师",p:"lǎo shī",m:"लावˇषि-",e:"Teacher",hi:"Rule 2: 3rd+1st",s:"老师教得很好。",se:"Teacher teaches well."},
+    {h:"不客气",p:"búkèqì",m:"बु´खे`छ्षि`",e:"You're welcome",hi:"Rule 3: 不 before 4th → bú",s:"不客气，应该的。",se:"You're welcome."},
+    {h:"大家",p:"dà jiā",m:"दा`ज्या-",e:"Everyone",hi:"",s:"大家好！",se:"Hello everyone!"},
+    {h:"我们",p:"wǒ men",m:"वोˇमेन",e:"We, us",hi:"",s:"我们是朋友。",se:"We are friends."},
+    {h:"第一",p:"dì yī",m:"दि`यि-",e:"First",hi:"",s:"他是第一名。",se:"He is first place."},
+    {h:"星期一",p:"xīng qī yī",m:"शिंग-च्षि-यि-",e:"Monday",hi:"",s:"星期一我上课。",se:"Monday I have class."},
+    {h:"一次",p:"yí cì",m:"यि-छि`",e:"Once",hi:"Rule 5: 一 before 4th → yí",s:"我去过一次中国。",se:"Been to China once."},
+  ]},
+  Mimi_tan:{label:"Mimi Tan",cat:"Self Study",icon:"咪",words:[
+    {h:"爱",p:"ài",m:"आय`",e:"Love",hi:"",s:"我爱学习中文。",se:"I love learning Chinese."},
+    {h:"安排",p:"ānpái",m:"आन-पाय´",e:"To arrange",hi:"",s:"我来安排时间。",se:"I'll arrange the time."},
+    {h:"把",p:"bǎ",m:"बाˇ",e:"To hold",hi:"",s:"把书给我。",se:"Give me the book."},
+    {h:"帮",p:"bāng",m:"बांग-",e:"To help",hi:"",s:"请帮我一下。",se:"Please help me."},
+    {h:"办法",p:"bànfǎ",m:"बान`फाˇ",e:"Method",hi:"",s:"你有什么办法？",se:"Any ideas?"},
+    {h:"棒",p:"bàng",m:"बांग`",e:"Great",hi:"",s:"你做得很棒！",se:"You did great!"},
+    {h:"报纸",p:"bàozhǐ",m:"बाव`झिˇ",e:"Newspaper",hi:"",s:"爸爸在看报纸。",se:"Dad reads the paper."},
+    {h:"比",p:"bǐ",m:"बिˇ",e:"To compare",hi:"",s:"他比我高。",se:"He's taller than me."},
+    {h:"白",p:"bái",m:"बाय´",e:"White",hi:"",s:"她穿白衣服。",se:"She wears white."},
+    {h:"爸爸",p:"bàbà",m:"बा`बा`",e:"Father",hi:"",s:"爸爸在家。",se:"Dad is home."},
+  ]}
+};
+
+// Init ratings
+Object.values(DATA).forEach(src=>src.words.forEach(w=>w.r=0));
+
+// ═══ HELPERS ═══
+const toneColor=p=>{if(!p)return"var(--tn)";if(/[āēīōūǖ]/.test(p))return"var(--t1)";if(/[áéíóúǘ]/.test(p))return"var(--t2)";if(/[ǎěǐǒǔǚ]/.test(p))return"var(--t3)";if(/[àèìòùǜ]/.test(p))return"var(--t4)";return"var(--tn)"};
+const hasTR=w=>w.hi&&w.hi.length>0;
+const star=s=>`<span class="tone-star" style="font-size:${s||16}px">⭐</span>`;
+const rBadge=rt=>{const r=RATS[rt];return`<span class="mono" style="font-size:9px;padding:2px 8px;border-radius:10px;background:${r.bg};color:${r.c};font-weight:600;display:inline-flex;align-items:center;gap:3px">${r.i} ${r.l}</span>`};
+const sentHL=(s,h)=>{if(!s)return'';const i=s.indexOf(h);if(i===-1)return`<span class="cn" style="font-size:14px;color:var(--muted)">${s}</span>`;return`<span class="cn" style="font-size:14px;color:var(--dim);line-height:1.9">${s.slice(0,i)}<span style="font-size:22px;color:var(--t1);font-weight:700">${h}</span>${s.slice(i+h.length)}</span>`};
+const rcCounts=key=>{const c={};DATA[key].words.forEach(w=>{c[w.r]=(c[w.r]||0)+1});return c};
+
+// ═══ STATE ═══
+let mode='',curSrc='',curType='',curFilter=null,curNum=0;
+let studyIdx=0,studyRev=0;
+let quizQs=[],quizCur=0,quizSel=null,quizScore=0,quizRev=0;
+let flashCards=[],flashIdx=0,flashFlipped=false,flashRev=0;
+
+// ═══ NAVIGATION ═══
+function goPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+// ═══ HOME ═══
+function renderHome(){
+  const acc=document.getElementById('home-accordions');
+  const cats=[{key:'cc',label:'Chinese Class',hanzi:'课',color:'var(--t1)',filter:'Chinese Class'},{key:'ss',label:'Self Study',hanzi:'自',color:'var(--t2)',filter:'Self Study'}];
+  acc.innerHTML=cats.map((cat,ci)=>{
+    const srcs=Object.entries(DATA).filter(([,v])=>v.cat===cat.filter);
+    const total=srcs.reduce((a,[,v])=>a+v.words.length,0);
+    return`<div class="card fadeUp d${ci+3}" style="--accent:${cat.color}">
+      <div onclick="toggleAcc('${cat.key}')" style="padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .3s" id="acc-head-${cat.key}">
+        <div class="cn" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;background:${cat.color}18;color:${cat.color};transition:all .3s" id="acc-icon-${cat.key}">${cat.hanzi}</div>
+        <div style="flex:1"><div style="font-size:16px;font-weight:700">${cat.label}</div><div style="font-size:12px;color:var(--dim);margin-top:1px">${total} words</div></div>
+        <span style="transition:transform .3s;color:var(--muted)" id="acc-chev-${cat.key}">▼</span>
+      </div>
+      <div style="max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);background:#0a0a1a" id="acc-body-${cat.key}">
+        <div style="padding:6px 12px 14px">${srcs.map(([key,val])=>{
+          const rc=rcCounts(key);const stars=val.words.filter(hasTR).length;
+          const barHTML=Object.entries(RATS).map(([k,r])=>{const c=rc[+k]||0;return c>0?`<div style="width:${(c/val.words.length)*100}%;background:${r.c};border-radius:2px"></div>`:''}).join('');
+          return`<div onclick="event.stopPropagation()" style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:6px;display:flex;align-items:center;gap:12px;cursor:default">
+            <div class="cn" style="width:38px;height:38px;border-radius:10px;background:${cat.color}18;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:${cat.color}">${val.icon}</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:5px"><span style="font-size:14px;font-weight:600">${val.label}</span>${stars>0?`<span class="mono" style="font-size:10px;color:var(--t2)">⭐${stars}</span>`:''}</div>
+              <div class="mono" style="font-size:11px;color:var(--dim);margin-top:2px">${val.words.length} words</div>
+              <div style="display:flex;gap:2px;margin-top:5px;height:3px;border-radius:2px;overflow:hidden;background:var(--border)">${barHTML}</div>
+            </div>
+          </div>`}).join('')}</div>
+      </div>
+    </div>`}).join('');
+
+  // Rating legend
+  document.getElementById('rating-legend').innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap">${Object.entries(RATS).map(([k,r])=>`<span class="mono" style="font-size:9px;padding:3px 8px;border-radius:10px;background:${r.bg};color:${r.c};display:inline-flex;align-items:center;gap:2px">${r.i} ${r.l}</span>`).join('')}</div>`;
+}
+
+let openAcc=null;
+function toggleAcc(key){
+  const body=document.getElementById('acc-body-'+key);
+  const chev=document.getElementById('acc-chev-'+key);
+  const icon=document.getElementById('acc-icon-'+key);
+  if(openAcc===key){body.style.maxHeight='0';chev.style.transform='rotate(0)';icon.style.transform='scale(1)';openAcc=null}
+  else{if(openAcc){document.getElementById('acc-body-'+openAcc).style.maxHeight='0';document.getElementById('acc-chev-'+openAcc).style.transform='rotate(0)';document.getElementById('acc-icon-'+openAcc).style.transform='scale(1)'}
+  body.style.maxHeight='500px';chev.style.transform='rotate(180deg)';icon.style.transform='scale(1.08) rotate(3deg)';openAcc=key}
+}
+
+// ═══ SOURCE SELECT ═══
+function goSourceSelect(m){
+  mode=m;const mc=m==='study'?'var(--t1)':m==='quiz'?'var(--t3)':'var(--t2)';const ml=m==='study'?'Study':m==='quiz'?'Quiz':'Flashcards';
+  document.getElementById('source-header').innerHTML=`<button class="btn" onclick="goPage('pg-home')" style="color:var(--muted);padding:4px">◀</button><span style="margin-left:10px;font-size:16px;font-weight:700">${ml}</span><span class="mono" style="margin-left:8px;font-size:11px;color:${mc};background:${mc}18;padding:3px 10px;border-radius:20px">Select source</span>`;
+  const cats=[{label:'Chinese Class',hanzi:'课',color:'var(--t1)',filter:'Chinese Class'},{label:'Self Study',hanzi:'自',color:'var(--t2)',filter:'Self Study'}];
+  document.getElementById('source-body').innerHTML=cats.map(cat=>{
+    const srcs=Object.entries(DATA).filter(([,v])=>v.cat===cat.filter);
+    return srcs.map(([key,val])=>{
+      const rc=rcCounts(key);const stars=val.words.filter(hasTR).length;
+      return`<div class="card fadeUp" style="--accent:${cat.color};padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:12px" onclick="pickSource('${key}')">
+        <div class="cn" style="width:42px;height:42px;border-radius:12px;background:${cat.color}18;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:${cat.color}">${val.icon}</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:5px"><span style="font-size:15px;font-weight:600">${val.label}</span>${stars>0?`<span class="mono" style="font-size:10px;color:var(--t2)">⭐${stars}</span>`:''}</div>
+          <div class="mono" style="font-size:11px;color:var(--dim);margin-top:2px">${val.words.length} words</div>
+        </div>
+        <span style="color:var(--dim)">→</span>
+      </div>`}).join('')}).join('');
+  goPage('pg-source');
+}
+
+function pickSource(key){
+  curSrc=key;
+  if(mode==='study'){startStudy();return}
+  showTypeSelect();
+}
+
+// ═══ TYPE SELECT ═══
+function showTypeSelect(){
+  const isQ=mode==='quiz';
+  document.getElementById('type-header').innerHTML=`<button class="btn" onclick="goSourceSelect('${mode}')" style="color:var(--muted);padding:4px">◀</button><span style="margin-left:10px;font-size:16px;font-weight:700">${isQ?'Quiz':'Flashcard'} Type</span>`;
+  const types=[{k:'hanzi',l:'Guess the Hanzi',d:'Pinyin → pick hanzi',i:'字',c:'var(--t1)'},{k:'pinyin',l:'Guess the Pinyin',d:'Hanzi → pick pinyin',i:'拼',c:'var(--t2)'},{k:'writing',l:'Writing Practice',d:'Pinyin → write hanzi',i:'笔',c:'var(--t3)'}];
+  document.getElementById('type-body').innerHTML=types.map(t=>`<div class="card fadeUp" style="--accent:${t.c};padding:18px;cursor:pointer;display:flex;align-items:center;gap:14px" onclick="pickType('${t.k}')">
+    <div class="cn" style="width:52px;height:52px;border-radius:16px;background:${t.c}18;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:${t.c}">${t.i}</div>
+    <div style="flex:1"><div style="font-size:15px;font-weight:600">${t.l}</div><div style="font-size:12px;color:var(--dim);margin-top:2px">${t.d}</div></div>
+    <span style="color:var(--dim)">→</span>
+  </div>`).join('');
+  goPage('pg-type');
+}
+
+function pickType(t){curType=t;showRatingFilter()}
+
+// ═══ RATING FILTER ═══
+function showRatingFilter(){
+  const words=DATA[curSrc].words;const ct={};words.forEach(w=>{ct[w.r]=(ct[w.r]||0)+1});
+  const body=document.getElementById('rf-body');
+  body.innerHTML=`<div style="font-size:18px;font-weight:700;margin-bottom:4px">Practice by Rating</div>
+    <div style="font-size:13px;color:var(--dim);margin-bottom:14px">Focus on words you need most</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="card" style="padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px" onclick="pickFilter(null)">
+        <span style="font-size:18px">📚</span><div style="flex:1;text-align:left"><div style="font-size:14px;font-weight:600">All Words</div><div class="mono" style="font-size:11px;color:var(--dim)">${words.length} words</div></div><span style="color:var(--dim)">→</span>
+      </div>
+      ${Object.entries(RATS).filter(([k])=>+k>0).map(([k,r])=>{const n=ct[+k]||0;return`<div class="card" style="padding:12px;cursor:${n>0?'pointer':'default'};display:flex;align-items:center;gap:10px;opacity:${n>0?1:.4}" onclick="${n>0?`pickFilter(${k})`:''}" ${n>0?`onmouseenter="this.style.borderColor='${r.c}44'" onmouseleave="this.style.borderColor='var(--border)'"`:''}>
+        <span style="font-size:18px">${r.i}</span><div style="flex:1;text-align:left"><div style="font-size:14px;font-weight:600">${r.l}</div><div class="mono" style="font-size:11px;color:var(--dim)">${n} words</div></div>${n>0?'<span style="color:var(--dim)">→</span>':''}
+      </div>`}).join('')}
+    </div>
+    <button class="btn btn-ghost" onclick="closeModal('modal-rf')" style="margin-top:12px;font-size:12px">Cancel</button>`;
+  document.getElementById('modal-rf').style.display='flex';
+}
+function pickFilter(r){curFilter=r;closeModal('modal-rf');showNumPick()}
+function closeModal(id){document.getElementById(id).style.display='none'}
+
+// ═══ NUM PICK ═══
+function showNumPick(){
+  const words=curFilter!==null?DATA[curSrc].words.filter(w=>w.r===curFilter):DATA[curSrc].words;
+  const mx=words.length;const opts=[5,10,15,20].filter(n=>n<=mx);
+  document.getElementById('num-body').innerHTML=`<div style="text-align:center"><div style="font-size:18px;font-weight:700;margin-bottom:4px">How many?</div>
+    <div style="font-size:13px;color:var(--dim);margin-bottom:18px">${mx} words available</div>
+    <div style="display:grid;grid-template-columns:repeat(${Math.min(opts.length,3)},1fr);gap:8px">
+      ${opts.map(n=>`<button class="btn card" style="padding:16px;font-size:22px;font-weight:700;justify-content:center" onmouseenter="this.style.background='var(--t1)';this.style.color='#fff'" onmouseleave="this.style.background='';this.style.color=''" onclick="pickNum(${n})">${n}</button>`).join('')}
+    </div>
+    <button class="btn btn-ghost" onclick="closeModal('modal-num')" style="margin-top:12px;font-size:12px">Cancel</button></div>`;
+  document.getElementById('modal-num').style.display='flex';
+}
+function pickNum(n){curNum=n;closeModal('modal-num');if(mode==='quiz')startQuiz();else startFlash()}
+
+// ═══ STUDY ═══
+function startStudy(){studyIdx=0;studyRev=0;renderStudy();goPage('pg-study')}
+function renderStudy(){
+  const words=DATA[curSrc].words;const w=words[studyIdx];const tc=toneColor(w.p);const st=hasTR(w);
+  const rvs=['Sentence','Pinyin','Meaning','Marathi',w.hi?'Hint':''].filter(Boolean);
+  document.getElementById('study-header').innerHTML=`<button class="btn" onclick="goSourceSelect('study')" style="color:var(--muted);padding:4px">◀</button><span style="margin-left:10px;font-size:16px;font-weight:700">${DATA[curSrc].label}</span><span class="mono" style="margin-left:8px;font-size:12px;color:var(--dim)">${studyIdx+1}/${words.length}</span>${st?`<span style="margin-left:auto">${star()}</span>`:''}`;
+
+  let revHTML='';
+  if(studyRev>=1)revHTML+=`<div class="fadeUp" style="margin-bottom:8px;padding:10px 14px;background:#0a0a1a;border-radius:12px;border:1px solid var(--border)">${sentHL(w.s,w.h)}<div style="font-size:10px;color:var(--dim);margin-top:4px">${w.se}</div></div>`;
+  if(studyRev>=2)revHTML+=`<div class="mono fadeUp" style="font-size:24px;color:${tc};margin-bottom:8px;font-weight:700;text-shadow:0 0 20px ${tc}33">${w.p}</div>`;
+  if(studyRev>=3)revHTML+=`<div class="fadeUp" style="font-size:16px;color:var(--muted);margin-bottom:8px">${w.e}</div>`;
+  if(studyRev>=4)revHTML+=`<div class="deva fadeUp" style="font-size:18px;color:var(--t2);background:var(--t2)15;display:inline-block;padding:3px 14px;border-radius:8px;margin-bottom:8px">${w.m}</div>`;
+  if(studyRev>=5&&w.hi)revHTML+=`<div class="fadeUp" style="font-size:12px;color:#70a1ff;padding:6px 12px;background:#3742fa12;border-radius:10px;display:inline-flex;align-items:center;gap:5px;border:1px solid #3742fa22">${star(13)} ${w.hi}</div>`;
+
+  let ratingHTML='';
+  if(studyRev>=rvs.length)ratingHTML=`<div class="fadeUp" style="margin-top:14px"><div class="mono" style="font-size:10px;color:var(--dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:1.5px">Rate this word</div>${ratingPickerHTML(w.r,'setStudyRating')}</div>`;
+
+  let revBtn='';
+  if(studyRev<rvs.length)revBtn=`<button class="btn btn-ghost" onclick="studyRev++;renderStudy()" style="margin-top:8px;border:1.5px solid var(--border)">Reveal ${rvs[studyRev]} ▼</button>`;
+
+  document.getElementById('study-body').innerHTML=`
+    <div style="width:100%;max-width:420px;height:5px;background:var(--border);border-radius:3px;margin-bottom:24px"><div class="bar-rainbow" style="width:${((studyIdx+1)/words.length)*100}%"></div></div>
+    <div class="card fadeUp" style="width:100%;max-width:420px;padding:24px 20px;text-align:center;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:${tc}"></div>
+      <div style="position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:5px">${st?star(14):''} ${rBadge(w.r)}</div>
+      <div class="cn" style="font-size:52px;font-weight:700;letter-spacing:4px;margin:8px 0;text-shadow:0 0 40px ${tc}15">${w.h}</div>
+      <div style="min-height:120px">${revHTML}</div>
+      ${revBtn}${ratingHTML}
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <button class="btn btn-ghost" onclick="if(studyIdx>0){studyIdx--;studyRev=0;renderStudy()}" ${studyIdx===0?'disabled style="opacity:.4"':''}>← Prev</button>
+      <button class="btn btn-solid" style="background:var(--g1);--c:var(--t1)" onclick="if(studyIdx<${words.length-1}){studyIdx++;studyRev=0;renderStudy()}" ${studyIdx>=words.length-1?'disabled style="opacity:.4"':''}>Next →</button>
+    </div>`;
+}
+function setStudyRating(val){DATA[curSrc].words[studyIdx].r=val;renderStudy();renderHome()}
+
+// ═══ QUIZ ═══
+function startQuiz(){
+  const pool=curFilter!==null?DATA[curSrc].words.filter(w=>w.r===curFilter):DATA[curSrc].words;
+  const sh=[...pool].sort(()=>Math.random()-.5).slice(0,curNum);
+  quizQs=sh.map(item=>{const oth=pool.filter(d=>d.h!==item.h).sort(()=>Math.random()-.5).slice(0,3);const all=[item,...oth].sort(()=>Math.random()-.5);
+    return{item,opts:curType==='hanzi'?all.map(o=>o.h):all.map(o=>o.p),ci:all.indexOf(item)}});
+  quizCur=0;quizSel=null;quizScore=0;quizRev=0;renderQuiz();goPage('pg-quiz');
+}
+function renderQuiz(){
+  if(quizCur>=quizQs.length){renderQuizDone();return}
+  const q=quizQs[quizCur];const w=q.item;const tc_=toneColor(w.p);const st=hasTR(w);
+  document.getElementById('quiz-header').innerHTML=`<button class="btn" onclick="showTypeSelect()" style="color:var(--muted);padding:4px">◀</button><span style="margin-left:10px;font-size:16px;font-weight:700">${curType==='hanzi'?'Guess the Hanzi':'Guess the Pinyin'}</span><span class="mono" style="margin-left:8px;font-size:12px;color:var(--dim)">${quizCur+1}/${quizQs.length}</span>${st?`<span style="margin-left:auto">${star()}</span>`:''}`;
+
+  // Reveals
+  const rvItems=[];if(w.s)rvItems.push('sentence');if(w.hi)rvItems.push('hint');rvItems.push('meaning');
+  let revHTML='';
+  if(quizRev>=1&&rvItems[0]==='sentence')revHTML+=`<div class="fadeUp" style="padding:8px 10px;background:#0a0a1a;border-radius:10px;margin-top:8px;border:1px solid var(--border)">${sentHL(w.s,w.h)}<div style="font-size:10px;color:var(--dim);margin-top:3px">${w.se}</div></div>`;
+  if(quizRev>=2&&rvItems[1]==='hint')revHTML+=`<div class="fadeUp" style="font-size:12px;color:#70a1ff;padding:5px 12px;background:#3742fa12;border-radius:8px;display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:1px solid #3742fa22">${star(12)} ${w.hi}</div>`;
+  if((quizRev>=2&&rvItems[1]==='meaning')||(quizRev>=3&&rvItems[2]==='meaning'))revHTML+=`<div class="fadeUp" style="font-size:15px;color:var(--muted);margin-top:6px">${w.e}</div>`;
+
+  let revBtn='';
+  if(quizRev<rvItems.length&&quizSel===null)revBtn=`<button class="btn btn-ghost" onclick="quizRev++;renderQuiz()" style="margin-top:6px;font-size:12px;border:1px solid var(--border)">Reveal ${rvItems[quizRev]==='sentence'?'Sentence':rvItems[quizRev]==='hint'?'Hint':'Meaning'} ▼</button>`;
+
+  const qBlock=curType==='hanzi'?
+    `<div style="display:flex;align-items:center;gap:6px;justify-content:center"><span class="mono" style="font-size:30px;color:${tc_};font-weight:700;text-shadow:0 0 20px ${tc_}33">${w.p}</span>${st?star():''}</div>`:
+    `<div style="display:flex;align-items:center;gap:8px;justify-content:center"><span class="cn" style="font-size:52px;font-weight:700;letter-spacing:4px;text-shadow:0 0 30px ${tc_}15">${w.h}</span>${st?star(20):''}</div>`;
+
+  const optsHTML=q.opts.map((opt,i)=>{
+    let cls='card';let extra='';
+    if(quizSel!==null){
+      if(i===q.ci)extra='background:#2ed57322;border-color:#2ed573;color:#2ed573';
+      else if(i===quizSel)extra='background:#ff475722;border-color:#ff4757;color:#ff6b81';
+    }
+    return`<button class="btn card" style="padding:14px 18px;text-align:left;font-size:${curType==='hanzi'?26:16}px;font-weight:${curType==='hanzi'?600:500};font-family:${curType==='hanzi'?"'Noto Sans SC',sans-serif":"'Space Mono',monospace"};width:100%;justify-content:flex-start;${extra}" onclick="quizPick(${i})" ${quizSel!==null?'disabled':''}>
+      <span class="mono" style="color:var(--dim);margin-right:12px;font-size:12px">${String.fromCharCode(65+i)}</span>${opt}</button>`}).join('');
+
+  document.getElementById('quiz-body').innerHTML=`
+    <div style="width:100%;max-width:420px;margin-bottom:8px"><div style="height:4px;background:var(--border);border-radius:2px"><div class="bar-rainbow" style="width:${((quizCur+1)/quizQs.length)*100}%"></div></div></div>
+    <div class="card fadeUp" style="width:100%;max-width:420px;padding:24px 20px;text-align:center;position:relative;overflow:hidden;margin-bottom:16px">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:${tc_}"></div>
+      ${qBlock}${revHTML}${revBtn}
+    </div>
+    <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px">${optsHTML}</div>
+    <div class="mono" style="margin-top:14px;font-size:13px;color:var(--dim)">Score: ${quizScore}/${quizCur+(quizSel!==null?1:0)}</div>`;
+}
+function quizPick(i){if(quizSel!==null)return;quizSel=i;if(i===quizQs[quizCur].ci)quizScore++;renderQuiz();setTimeout(()=>{quizCur++;quizSel=null;quizRev=0;renderQuiz()},1200)}
+function renderQuizDone(){
+  const p=Math.round((quizScore/quizQs.length)*100);
+  document.getElementById('quiz-body').innerHTML=`<div style="text-align:center;margin-top:40px">
+    <div style="font-size:72px;animation:float 2s ease-in-out infinite">${p>=80?'🎉':p>=50?'👍':'📚'}</div>
+    <div style="font-size:56px;font-weight:800;background:var(--gRainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:12px">${p}%</div>
+    <div style="font-size:18px;color:var(--dim);margin-top:8px">${quizScore} / ${quizQs.length} correct</div>
+    <button class="btn btn-solid" style="background:var(--g1);--c:var(--t1);margin-top:28px;padding:14px 40px;font-size:16px;border-radius:14px" onclick="showTypeSelect()">Back to Menu</button>
+  </div>`
+}
+
+// ═══ FLASHCARD ═══
+function startFlash(){
+  const pool=curFilter!==null?DATA[curSrc].words.filter(w=>w.r===curFilter):DATA[curSrc].words;
+  flashCards=[...pool].sort(()=>Math.random()-.5).slice(0,curNum);
+  flashIdx=0;flashFlipped=false;flashRev=0;renderFlash();goPage('pg-flash');
+}
+function renderFlash(){
+  const c=flashCards[flashIdx];const tc_=toneColor(c.p);const st=hasTR(c);const isH=curType==='hanzi';
+  document.getElementById('flash-header').innerHTML=`<button class="btn" onclick="showTypeSelect()" style="color:var(--muted);padding:4px">◀</button><span style="margin-left:10px;font-size:16px;font-weight:700">${isH?'Pinyin → Hanzi':'Hanzi → Pinyin'}</span><span class="mono" style="margin-left:8px;font-size:12px;color:var(--dim)">${flashIdx+1}/${flashCards.length}</span>${st?`<span style="margin-left:auto">${star()}</span>`:''}`;
+
+  let inner='';
+  if(!flashFlipped){
+    inner=isH?`<div class="mono" style="font-size:28px;color:${tc_};font-weight:700">${c.p}</div>`:
+      `<div class="cn" style="font-size:52px;font-weight:700;letter-spacing:4px">${c.h}</div>`;
+    inner+=`<div class="mono" style="position:absolute;top:14px;right:16px;font-size:10px;color:var(--dim)">TAP TO FLIP</div>`;
+  }else{
+    inner=isH?`<div class="cn" style="font-size:48px;font-weight:700;letter-spacing:4px;margin-bottom:8px">${c.h}</div>`:
+      `<div class="mono" style="font-size:24px;color:${tc_};font-weight:700;margin-bottom:6px;text-shadow:0 0 16px ${tc_}33">${c.p}</div>`;
+    inner+=`<div class="fadeUp" style="padding:8px 10px;background:#0a0a1a;border-radius:10px;margin-bottom:6px;border:1px solid var(--border);width:100%">${sentHL(c.s,c.h)}<div style="font-size:10px;color:var(--dim);margin-top:3px">${c.se}</div></div>`;
+    if(flashRev>=1)inner+=`<div class="fadeUp" style="font-size:15px;color:var(--muted);margin-bottom:6px">${c.e}</div>`;
+    if(flashRev>=2)inner+=`<div class="deva fadeUp" style="font-size:17px;color:var(--t2);background:var(--t2)15;display:inline-block;padding:3px 12px;border-radius:8px;margin-bottom:6px">${c.m}</div>`;
+    if(flashRev>=3&&c.hi)inner+=`<div class="fadeUp" style="font-size:11px;color:#70a1ff;padding:5px 10px;background:#3742fa12;border-radius:8px;display:inline-flex;align-items:center;gap:4px;border:1px solid #3742fa22">${star(12)} ${c.hi}</div>`;
+    const maxRev=c.hi?3:2;
+    if(flashRev<maxRev)inner+=`<div style="margin-top:6px"><button class="btn btn-ghost" onclick="event.stopPropagation();flashRev++;renderFlash()" style="font-size:12px;border:1px solid var(--border)">Reveal more ▼</button></div>`;
+    inner+=`<div class="mono" style="position:absolute;top:14px;right:16px;font-size:10px;color:var(--dim)">ANSWER</div>`;
+  }
+
+  const ratingHTML=flashFlipped?`<div class="fadeUp" style="margin-top:14px">${ratingPickerHTML(c.r,'setFlashRating')}</div>`:'';
+
+  document.getElementById('flash-body').innerHTML=`
+    <div class="card fadeUp" onclick="if(!flashFlipped){flashFlipped=true;flashRev=0;renderFlash()}" style="width:100%;max-width:380px;min-height:250px;padding:30px 24px;text-align:center;cursor:${flashFlipped?'default':'pointer'};display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:${tc_}"></div>
+      <div style="position:absolute;top:10px;left:14px;display:flex;align-items:center;gap:5px">${rBadge(c.r)} ${st?star(13):''}</div>
+      ${inner}
+    </div>
+    ${ratingHTML}
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ghost" onclick="if(flashIdx>0){flashIdx--;flashFlipped=false;flashRev=0;renderFlash()}" ${flashIdx===0?'disabled style="opacity:.4"':''}>← Prev</button>
+      <button class="btn" style="padding:10px 18px;background:var(--t2)12;border:1.5px solid var(--t2)33;border-radius:12px;color:var(--t2)" onclick="flashFlipped=!flashFlipped;flashRev=0;renderFlash()">⟳ Flip</button>
+      <button class="btn btn-solid" style="background:var(--g1);--c:var(--t1)" onclick="if(flashIdx<flashCards.length-1){flashIdx++;flashFlipped=false;flashRev=0;renderFlash()}" ${flashIdx>=flashCards.length-1?'disabled style="opacity:.4"':''}>Next →</button>
+    </div>`;
+}
+function setFlashRating(val){const realW=DATA[curSrc].words.find(w=>w.h===flashCards[flashIdx].h);if(realW)realW.r=val;flashCards[flashIdx].r=val;renderFlash();renderHome()}
+
+// ═══ RATING PICKER HTML ═══
+function ratingPickerHTML(cur,fn){
+  return`<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center">${Object.entries(RATS).map(([k,r])=>{
+    const a=+k===cur;return`<button class="btn btn-pill" style="border:1.5px solid ${a?r.c:'var(--border)'};background:${a?r.bg:'transparent'};color:${a?r.c:'var(--dim)'};${a?`box-shadow:0 0 12px ${r.bg}`:''}" onclick="event.stopPropagation();${fn}(${k})">${r.i} ${r.l}</button>`}).join('')}</div>`;
+}
+
+// ═══ PROGRESS ═══
+function renderProgress(){
+  const all=Object.values(DATA).flatMap(s=>s.words);const total=all.length;
+  const gc={};all.forEach(w=>{gc[w.r]=(gc[w.r]||0)+1});
+  const rated=all.filter(w=>w.r>0).length;const pct=total>0?Math.round((rated/total)*100):0;const stars=all.filter(hasTR).length;
+  const barHTML=Object.entries(RATS).map(([k,r])=>{const c=gc[+k]||0;return c>0?`<div style="width:${(c/total)*100}%;background:${r.c}"></div>`:''}).join('');
+  const dotsHTML=Object.entries(RATS).map(([k,r])=>{const c=gc[+k]||0;return`<div style="display:flex;align-items:center;gap:4px;font-size:11px;color:${c>0?r.c:'var(--dim)}" class="mono"><span style="width:8px;height:8px;border-radius:50%;background:${c>0?r.c:'var(--border)'};display:inline-block"></span>${r.i} ${c}</div>`}).join('');
+
+  let srcHTML=Object.entries(DATA).map(([key,val])=>{
+    const sc={};val.words.forEach(w=>{sc[w.r]=(sc[w.r]||0)+1});
+    const sr=val.words.filter(w=>w.r>0).length;const ss=val.words.filter(hasTR).length;
+    const bH=Object.entries(RATS).map(([k,r])=>{const c=sc[+k]||0;return c>0?`<div style="width:${(c/val.words.length)*100}%;background:${r.c}"></div>`:''}).join('');
+    const tags=Object.entries(sc).filter(([,c])=>c>0).map(([k,c])=>{const r=RATS[+k];return`<span class="mono" style="font-size:10px;padding:2px 7px;border-radius:10px;background:${r.bg};color:${r.c};font-weight:600">${r.i} ${r.l}: ${c}</span>`}).join('');
+    return`<div class="card fadeUp" style="padding:16px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="cn" style="width:36px;height:36px;border-radius:10px;background:var(--t1)15;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t1)">${val.icon}</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600">${val.label}</div><div class="mono" style="font-size:11px;color:var(--dim)">${sr}/${val.words.length} rated · ⭐${ss}</div></div>
+        <div class="mono" style="font-size:16px;font-weight:700;color:${sr===val.words.length?'var(--t3)':'var(--t2)'}">${val.words.length>0?Math.round((sr/val.words.length)*100):0}%</div>
+      </div>
+      <div style="display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;background:var(--border)">${bH}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${tags}</div>
+    </div>`}).join('');
+
+  document.getElementById('progress-body').innerHTML=`
+    <div class="card fadeUp" style="padding:20px;margin-bottom:14px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px">Overall Progress</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
+        <div style="width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--t1) 0% ${pct}%, var(--border) ${pct}% 100%);display:flex;align-items:center;justify-content:center">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800" class="mono">${pct}%</div>
+        </div>
+        <div><div class="mono" style="font-size:28px;font-weight:800">${rated}<span style="font-size:14px;color:var(--dim);font-weight:400">/${total}</span></div><div style="font-size:12px;color:var(--dim)">words rated</div><div class="mono" style="font-size:12px;color:var(--t2);margin-top:2px">⭐ ${stars} tone rules</div></div>
+      </div>
+      <div style="display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;background:var(--border);margin-bottom:10px">${barHTML}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${dotsHTML}</div>
+    </div>
+    ${srcHTML}`;
+}
+
+// ═══ INIT ═══
+renderHome();
+
+// Override goPage to also render progress
+const _goPage=goPage;
+goPage=function(id){_goPage(id);if(id==='pg-progress')renderProgress()};
+</script>
+</body>
+</html>
