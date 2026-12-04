@@ -1,5 +1,6 @@
 import { useState, useEffect, createContext, useContext, useCallback } from 'react'
-import { supabase } from './lib/supabase'
+import { supabase, technicalSession } from './lib/supabase'
+import { observeVerifiedUser } from './lib/technical-session.mjs'
 import Login from './pages/Login'
 import Home from './pages/Home'
 import Study from './pages/Study'
@@ -20,6 +21,8 @@ export default function App() {
   // Auth
   const [user, setUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
+  const [onlineError, setOnlineError] = useState('')
+  const [pendingRatings, setPendingRatings] = useState([])
 
   // Navigation
   const [screen, setScreen] = useState('home')
@@ -39,33 +42,38 @@ export default function App() {
 
   // ═══ Auth Setup ═══
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
+    const observer = observeVerifiedUser(technicalSession, next => {
+      setUser(next)
       setAuthLoading(false)
+      // Drop rendered server data; retain pending edits separately by exact UID.
+      setSources([]); setWords([]); setRatings({}); setAllWordMeta([])
+      setToneRules([]); setToneRuleWords([]); setCurrentSource(null)
+      setScreen('home'); setHistory(['home']); setDataLoading(!!next)
     })
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => subscription.unsubscribe()
+    return () => observer.close()
   }, [])
 
   // ═══ Load Global Data ═══
   useEffect(() => {
-    if (authLoading) return
+    if (authLoading || !user) return
     loadGlobalData()
   }, [authLoading, user])
 
   async function loadGlobalData() {
+    let lease
     try {
+      lease = await technicalSession.begin()
+      if (lease.uid !== user?.id) return
+      const scoped = technicalSession.scope(lease)
       const [srcRes, metaRes, rulesRes, trwRes] = await Promise.all([
-        supabase.from('chinese_study_app_sources').select('*').order('display_order'),
-        supabase.from('chinese_study_app_words').select('id, source_id, has_tone_rule'),
-        supabase.from('chinese_study_app_tone_rules').select('*').order('rule_number'),
-        supabase.from('chinese_study_app_tone_rule_words').select('*').order('rule_id'),
+        scoped.from('chinese_study_app_sources').select('*').order('display_order'),
+        scoped.from('chinese_study_app_words').select('id, source_id, has_tone_rule'),
+        scoped.from('chinese_study_app_tone_rules').select('*').order('rule_number'),
+        scoped.from('chinese_study_app_tone_rule_words').select('*').order('rule_id'),
       ])
 
+      await technicalSession.assert(lease)
+      for (const result of [srcRes, metaRes, rulesRes, trwRes]) if (result.error) throw result.error
       if (srcRes.data) setSources(srcRes.data)
       if (metaRes.data) setAllWordMeta(metaRes.data)
       if (rulesRes.data) setToneRules(rulesRes.data)
@@ -73,11 +81,13 @@ export default function App() {
 
       // Load user ratings if logged in
       if (user) {
-        const { data: userRatings } = await supabase
+        const { data: userRatings, error } = await scoped
           .from('chinese_study_app_user_word_ratings')
           .select('word_id, rating')
           .eq('user_id', user.id)
 
+        await technicalSession.assert(lease)
+        if (error) throw error
         if (userRatings) {
           const map = {}
           userRatings.forEach(r => { map[r.word_id] = r.rating })
@@ -85,34 +95,47 @@ export default function App() {
         }
       }
     } catch (e) {
-      console.error('Failed to load data:', e)
+      setOnlineError('Online study data could not be confirmed. Sign in again or retry.')
     } finally {
+      if (lease) technicalSession.release(lease)
       setDataLoading(false)
     }
   }
 
   // ═══ Load Source Words ═══
-  async function loadSourceWords(sourceId) {
-    const { data } = await supabase
+  async function loadSourceWords(sourceId, lease) {
+    const scoped = lease ? technicalSession.scope(lease) : supabase
+    const { data, error } = await scoped
       .from('chinese_study_app_words')
       .select('*')
       .eq('source_id', sourceId)
       .order('display_order')
+    if (error) throw error
     return data || []
   }
 
   // ═══ Save Rating ═══
   async function rateWord(wordId, value) {
-    setRatings(prev => ({ ...prev, [wordId]: value }))
-
-    if (user) {
-      // Save to Supabase
-      await supabase.rpc('chinese_study_app_upsert_rating', {
-        p_user_id: user.id,
-        p_word_id: wordId,
-        p_rating: value,
+    if (!user) return
+    const pending = { uid: user.id, wordId, value, operationId: crypto.randomUUID(), status: 'pending' }
+    setPendingRatings(list => [...list, pending])
+    let lease
+    try {
+      lease = await technicalSession.begin()
+      if (lease.uid !== pending.uid) throw new Error('Account changed')
+      const result = await technicalSession.scope(lease).rpc('chinese_study_app_upsert_rating', {
+        p_user_id: pending.uid, p_word_id: wordId, p_rating: value,
       })
-    }
+      if (result.error) throw result.error
+      await technicalSession.assert(lease)
+      setRatings(previous => ({ ...previous, [wordId]: value }))
+      setPendingRatings(list => list.filter(item => item.operationId !== pending.operationId))
+      setOnlineError('')
+    } catch {
+      setPendingRatings(list => list.map(item => item.operationId === pending.operationId ?
+        { ...item, status: 'unconfirmed' } : item))
+      setOnlineError('Rating is not confirmed. The pending edit is retained in this tab; check saved ratings before trying again.')
+    } finally { if (lease) technicalSession.release(lease) }
   }
 
   // ═══ Navigation ═══
@@ -136,12 +159,17 @@ export default function App() {
 
   // ═══ Open Source in Mode ═══
   async function openSource(source) {
-    setCurrentSource(source)
+    let lease
     setDataLoading(true)
-    const data = await loadSourceWords(source.id)
-    setWords(data)
-    setDataLoading(false)
-    navigate(activeMode === 'tone' ? 'tone' : activeMode)
+    try {
+      lease = await technicalSession.begin()
+      if (lease.uid !== user?.id) return
+      const data = await loadSourceWords(source.id, lease)
+      await technicalSession.assert(lease)
+      setCurrentSource(source); setWords(data)
+      navigate(activeMode === 'tone' ? 'tone' : activeMode)
+    } catch { setOnlineError('Unable to confirm this word list. Sign in again or retry.') }
+    finally { if (lease) technicalSession.release(lease); setDataLoading(false) }
   }
 
   // ═══ Computed ═══
@@ -154,8 +182,10 @@ export default function App() {
 
   // ═══ Sign Out ═══
   async function signOut() {
-    await supabase.auth.signOut()
-    setRatings({})
+    technicalSession.pause()
+    setUser(null); setRatings({}); setWords([])
+    const { error } = await supabase.auth.signOut()
+    if (error) setOnlineError('Sign-out is not confirmed. Retry before another account uses this page.')
   }
 
   // ═══ Context Values ═══
@@ -184,10 +214,16 @@ export default function App() {
     )
   }
 
+  if (!user) return <Login onBack={() => {}} status={onlineError} />
+
   return (
     <AuthContext.Provider value={authValue}>
       <DataContext.Provider value={dataValue}>
         <div className="min-h-screen" style={{ background: '#0c1021', maxWidth: 480, margin: '0 auto' }}>
+          {onlineError && <p role="status" className="p-4 text-amber-200">{onlineError}</p>}
+          {pendingRatings.some(item => item.uid === user.id) && <p className="px-4 text-sm text-amber-200">
+            Pending ratings remain in this tab. They are never replayed automatically for another account.
+          </p>}
           {screen === 'login'    && <Login onBack={goHome} />}
           {screen === 'home'     && <Home nav={navValue} />}
           {screen === 'study'    && <Study nav={navValue} />}

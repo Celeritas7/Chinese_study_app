@@ -1,8 +1,9 @@
-import { supabase } from '../lib/supabase'
+import { supabase, technicalSession } from '../lib/supabase'
 import Header from '../components/Header'
 
-export default function Login({ onBack }) {
+export default function Login({ onBack, status }) {
   async function signInWithGoogle() {
+    technicalSession.resume()
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -28,6 +29,7 @@ export default function Login({ onBack }) {
           </p>
         </div>
 
+        {status && <p role="status" className="text-amber-200 mb-4">{status}</p>}
         {/* Google Sign In */}
         <button
           onClick={signInWithGoogle}
@@ -48,26 +50,7 @@ export default function Login({ onBack }) {
           Continue with Google
         </button>
 
-        {/* Skip */}
-        <button
-          onClick={onBack}
-          className="w-full py-3.5 rounded-[14px] text-sm transition"
-          style={{
-            background: 'rgba(255,255,255,0.06)',
-            border: 'none',
-            color: '#9ca3af',
-            cursor: 'pointer',
-          }}
-        >
-          Continue as Guest
-        </button>
-
-        <div className="text-center mt-8">
-          <div className="text-[11px] text-gray-600 space-y-1">
-            <p>Guest mode: ratings saved locally in browser</p>
-            <p>Signed in: ratings synced across all devices</p>
-          </div>
-        </div>
+        <p className="text-center text-sm text-gray-400 mt-8">Use your approved study account. Existing local work stays on this device.</p>
       </div>
     </>
   )
